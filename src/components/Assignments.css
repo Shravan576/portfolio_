@@ -1,0 +1,85 @@
+.assignments-section {
+    padding: 100px 0;
+    position: relative;
+    background-color: var(--bg-secondary);
+    backdrop-filter: blur(10px);
+}
+
+.assignments-grid.single-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 3rem;
+    margin-top: 3rem;
+}
+
+.assignment-card {
+    padding: 2.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    /* Other styles handled by neo-card */
+}
+
+.assignment-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+.card-icon-wrapper {
+    font-size: 2.5rem;
+    margin-bottom: 1.5rem;
+    padding: 15px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s ease;
+}
+
+.assignment-card:hover .card-icon-wrapper {
+    transform: rotateY(180deg);
+}
+
+.assignment-card h4 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text-main);
+    font-weight: 700;
+}
+
+.assignment-card p {
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin-bottom: 2rem;
+    line-height: 1.6;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: auto;
+}
+
+.tags span {
+    font-size: 0.85rem;
+    padding: 6px 14px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid;
+    /* Border color set inline */
+    font-weight: 500;
+    transition: background 0.3s;
+}
+
+.assignment-card:hover .tags span {
+    background: rgba(255, 255, 255, 0.08);
+}
