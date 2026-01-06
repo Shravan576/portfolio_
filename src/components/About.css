@@ -27,37 +27,54 @@
     justify-content: center;
 }
 
-.about-image-placeholder {
+.about-image-container {
     width: 300px;
     height: 400px;
-    background: #2a2a2a;
+    background: transparent;
     border-radius: 20px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #555;
-    font-size: 1.5rem;
     position: relative;
     z-index: 2;
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    /* overflow: hidden; Removed to allow border to show outside */
 }
 
-.about-image-backdrop {
+/* Animated Side Boundary */
+.about-image-container::before {
+    content: '';
     position: absolute;
-    width: 300px;
-    height: 400px;
+    top: -15px;
+    left: -15px;
+    width: 100%;
+    height: 100%;
     border: 2px solid var(--primary-color);
     border-radius: 20px;
-    top: 20px;
-    left: 20px;
-    /* Adjust for centering if needed, but relative to wrapper */
-    z-index: 1;
+    z-index: -1;
     transition: transform 0.3s ease;
+    animation: borderPulse 4s infinite alternate;
 }
 
-.about-image-wrapper:hover .about-image-backdrop {
-    transform: translate(-10px, -10px);
+.about-image-container:hover::before {
+    transform: translate(5px, 5px);
+}
+
+@keyframes borderPulse {
+    0% {
+        transform: translate(0, 0);
+        box-shadow: 0 0 10px rgba(0, 255, 255, 0.2);
+    }
+
+    100% {
+        transform: translate(-10px, -10px);
+        box-shadow: 0 0 20px rgba(0, 255, 255, 0.6);
+    }
+}
+
+.about-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 20px;
+    display: block;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
 }
 
 .about-text {

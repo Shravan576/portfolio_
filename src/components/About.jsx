@@ -1,6 +1,7 @@
 import React, { useRef } from 'react';
 import { motion, useInView } from 'framer-motion';
 import './About.css';
+import profileImg from '../assets/profile.jpg';
 
 const About = () => {
     const ref = useRef(null);
@@ -25,11 +26,9 @@ const About = () => {
                         animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
                         transition={{ duration: 0.8, delay: 0.2 }}
                     >
-                        <div className="about-image-placeholder neo-card">
-                            {/* Placeholder for real image */}
-                            <span>Image</span>
+                        <div className="about-image-container neo-card">
+                            <img src={profileImg} alt="Shravan Sulgekar" className="about-image" />
                         </div>
-                        <div className="about-image-backdrop"></div>
                     </motion.div>
 
                     <motion.div
